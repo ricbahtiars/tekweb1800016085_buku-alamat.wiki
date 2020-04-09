@@ -166,128 +166,18 @@ $db['default'] = array(
 );
 
 Berikutnya buka file application/controllers/Api.php yang ada pada aplikasi API Codeigniter.
-<?php
-defined('BASEPATH') OR exit('No direct script access allowed');
-class Api extends BD_Controller {
-    function __construct()
-    {
-        parent::__construct();
-        header("Access-Control-Allow-Origin: *");
-        $this->methods['users_get']['limit'] = 500; // 500 requests per hour per user/key
-        $this->methods['users_post']['limit'] = 100; // 100 requests per hour per user/key
-        $this->methods['users_delete']['limit'] = 50; // 50 requests per hour per user/key        
-        $this->load->helper(array('form', 'url'));        
-        date_default_timezone_set('Asia/Jakarta');
-    }
-    publick function status_get()
-    {
-    		$this->response('OK',200);
-    }
-	public function data_get()
-	{
-		//mengambil tabel alamat pada database buku_alamat
-		$data=$this->db->get('alamat');		
-		$this->response($data->result(),200);
-	}
-	public function data_post()
-	{
-		$data=$this->post();
-		$result=$this->db->insert('alamat',$data);
-		$this->response($result,200);
-	}
-	public function data_put()
-	{
-		$data=$this->put();
-		$id=$this->uri->segment(3);
-		$this->db->where('id',$id);
-		$result=$this->db->update('alamat',$data);
-		$this->response($result,200);
-	}
-	public function data_delete()
-	{
-		$id=$this->uri->segment(3);
-		$this->db->where('id',$id);
-		$result=$this->db->delete('alamat');
-		$this->response($result,200);
-	}	
-}
-
-Kode diatas merupakan contoh API yang siap kita gunakan. Nama fungsi setelah tanda underscore (_) adalah metode transmisi data via HTTP. Misalnya data_get() maka itu berarti fungsi tersebut dapat diakses melalui url http://localhost/rest-api/index.php/api/data dengan metode GET. Segmen api merupakan nama file pada controller (Api.php) dan segmen data adalah nama fungsi pada class Api. Pola yang sama berlaku untuk metode HTTP POST, PUT, dan DELETE.
-Menampilkan Data pada Aplikasi Angular
 
 Pada tahap ini kita akan menampilkan data yang tersedia pada API pada daftar alamat yang sudah kita buat sebelumnya di aplikasi Angular. Ikuti langkah berikut:
 
 Pertama, update file api.service.ts sehingga menjadi seperti kode berikut:
-
- import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-@Injectable({
-  providedIn: 'root'
-})
-export class ApiService {
-  apiUrl:any='http://localhost/rest-api/index.php/api/';
-  constructor(private http: HttpClient) { }
-  status()
-  {
-      return this.http.get(this.apiUrl+'status');
-  }
-  baca()
-  {
-    return this.http.get(this.apiUrl+'data');
-  }  
-}
-
-kedua, Update file app.component.ts.
-
- //Sebelum
-  getData()
-  {
-    this.api.status().subscribe(res=>{
-      console.log(res);
-    })
-  }
- //ganti menjadi
-  dataAlamat:any=[];
-  getData()
-  {
-    this.api.baca().subscribe(res=>{
-      this.dataAlamat=res;
-    })
-  }
- 
-
 Jalankan aplikasi Angular dan periksa apakah data alamat yang disediakan oleh API Codeigniter sudah tesedia dengan memeriksa Network pada Browser.
 
 Gambar di atas adalah respon data yang dihasilkan oleh fungsi getData(). Selanjutnya, kita akan tampilkan hasil tersebut pada User Interface daftar alamat yang sudah dibuat sebelumnya.
 
 Ketiga, update file app.component.html sehingga seperti pada kode berikut:
 
- .
- .
- ...
-  <mat-list>
-        <mat-list-item *ngFor="let item of dataAlamat">
-          <img matListAvatar src="assets/avatar.png" alt="...">
-          <h3 matLine> {{item.nama}} </h3>
-          <p matLine>
-          {{item.kota}}           
-          </p>
-          <p matLine>
-            {{item.email}}
-          </p>
-          <button mat-icon-button [matMenuTriggerFor]="menu">
-            <mat-icon>more_vert</mat-icon>
-          </button>
-          <mat-menu #menu="matMenu">
-            <button mat-menu-item (click)="detailAlamat()">Detail</button>
-            <button mat-menu-item>Edit</button>
-            <button mat-menu-item (click)="konfirmasiHapus()">Delete</button>
-          </mat-menu>
-        </mat-list-item>
-      </mat-list>
- ...
-
 Kode *ngFor="let item of dataAlamat" yang ada pada tag list-item akan melakukan perulangan sepanjang data dataAlamat yang merupakan hasil dari pembacaan data pada server. Coba lakukan penambahan data pada server, maka secara otomatis data akan tampil pada list yang sudah dibuat.
+
 
 19. Menambahkan Data Baru
 Sekarang kita akan memanfaatkan desain UI dialog tambah data baru untuk menyimpan data ke database. Ikuti langkah berikut:
@@ -297,9 +187,11 @@ Kedua, buka file tambah-alamat.component.ts. Sesuaikan kode.
 Ketiga, buka file tambah-alamat.component.html dan sesuaikan.
 Keempat, tambahkan modul Form pada app.module.ts. Buka file tersebut dan sesuaikan.
 
+
 20. Membuat List Daftar Alamat Otomatis Diperbarui
 
 Setelah dialog penambahan data ditampilkan dan pengguna sudah mengisi data lalu menyimpannya, dialog akan ditutup otomatis oleh perintah this.dialogRef.close(true); yang ada pada langkah ke-2. Tapi setelah dialog tertutup data baru tersebut belum masuk ke daftar alamat. Untuk membuat data secara otomatis diperbarui ketika terdapat pembaruan data, buka file app.component.ts dan sesuaikan kode.
+
 
 21. Menampilkan Data
 
@@ -310,6 +202,7 @@ Kedua, buka file app.component.ts dan sesuaikan kode.
 Ketiga, buka file detail-alamat.component.ts dan sesuaikan kode .
 Keempat, buka file detail-alamat.component.html dan sesuaikan kode.
 
+
 22. Memperbarui Data
 
 Untuk memperbarui data, kita akan menggunakan desain UI yang sama dengan fungsi penambahan data. Kita akan melakukan modifikasi pada file tambah-alamat.component.ts sehingga dapat berfungsi juga untuk melakukan pembaruan data. Lakukan langkah berikut:
@@ -318,9 +211,11 @@ Pertama, buka file app.component.html dan pastikan tombol Edit Data sudah memuat
 Kedua, sesuaikan kode pada app.component.ts sehingga fungsi untuk menampilkan dialog formulir,
 Ketiga, sesuaikan file tambah-alamat.component.ts.
 
+
 23. Menghapus Data
 
 Untuk menambahka fungsi penghapusan data, kita perlu untuk melakukan modifikasi pada app.component.ts. Sesuaikan kode sehigga menjadi seperti berikut:
+
 
 24. Mendistribusikan Aplikasi ke Website
 
