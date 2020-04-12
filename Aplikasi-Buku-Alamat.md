@@ -227,8 +227,6 @@ ng build --base-href ./
 
 <img width="844" alt="19-2" src="https://user-images.githubusercontent.com/62317618/78866573-d613d480-7a69-11ea-9571-220c075025f5.PNG">
 
-File-file di atas merupakan file hasil deployment Angular yang dapat dijalankan di berbagai lingkungan misalnya web, ekstensi Chrome, aplikasi desktop, maupun aplikasi mobile. Pindahkan isi folder tersebut pada folder htdocs pada Xampp. Pastikan nama folder pada htdocs adalah buku-alamat. Akses melalui browser dengan alamat localhost/buku-alamat. Itulah aplikasi Angular pertama Anda yang berhasil didistribusikan dalam web.
-
 <img width="960" alt="has" src="https://user-images.githubusercontent.com/62317618/78866868-66eab000-7a6a-11ea-8069-863028ab03d9.PNG">
 
 <img width="960" alt="hasil5" src="https://user-images.githubusercontent.com/62317618/78866897-723ddb80-7a6a-11ea-93df-c987a0a41635.PNG">
@@ -236,7 +234,9 @@ File-file di atas merupakan file hasil deployment Angular yang dapat dijalankan 
 <img width="960" alt="hasil3" src="https://user-images.githubusercontent.com/62317618/78866906-74a03580-7a6a-11ea-8d7e-38292a54c2ad.PNG">
 <img width="960" alt="hasil4" src="https://user-images.githubusercontent.com/62317618/78866907-7538cc00-7a6a-11ea-8964-19ceb1fbf50b.PNG">
 
-terima kasih :)
+Kendala : Error pada bagian App.Component.ts & Api.Service.ts karena kesalah penulisan dan kekuranganan kode karena ketidak ketelitian,
+tidak muncul tampilan pada saat dijalankan.
+terima kasih mohon maaf bila screenshot kurang :)
 
 
 
